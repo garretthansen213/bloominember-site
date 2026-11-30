@@ -368,6 +368,9 @@ footer{margin-top:100px;padding:0 16px 24px}
 
 .anime .reveal{transition:none}
 .w{display:inline-block;will-change:transform}
+@media (min-width:1001px){.links{position:relative}.links>a{position:relative;z-index:1}.links .nav-pill{display:block}}
+.nav-pill{display:none;position:absolute;left:0;top:50%;height:42px;margin-top:-21px;width:0;border-radius:999px;background:rgba(217,171,123,.14);border:1px solid rgba(217,171,123,.32);box-shadow:0 0 18px rgba(217,171,123,.16),inset 0 1px 0 rgba(243,234,220,.12);pointer-events:none;opacity:0;z-index:0}
+.nav-slide .links a:hover,.nav-slide .links a.active{background:transparent}
 .arr{display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -1126,7 +1129,7 @@ if(!reduce){
   document.addEventListener('click', e => {
     const el = e.target.closest(SEL); if(!el) return;
     if(el.matches('.icon-btn, .burger')){
-      animate(el.querySelector('svg') || el, { rotate:{from:0, to:90}, duration:1000, ease:ELASTIC });
+      animate(el.querySelector('svg') || el, { rotate:[{to:90, duration:1000, ease:ELASTIC}, {to:0, duration:600, delay:300, ease:'outQuad'}] });
       return;
     }
     animate(el, {
@@ -1135,6 +1138,33 @@ if(!reduce){
     });
     const arr = el.querySelector('.arr');
     if(arr) animate(arr, { rotate:[{to:90, duration:1000, ease:ELASTIC}, {to:0, duration:600, delay:500, ease:'outQuad'}] });
+  });
+}
+/* ---- nav: sliding highlight pill + slide-down mobile menu ---- */
+if(!reduce){
+  const links = document.getElementById('links');
+  const navLinks = [...links.querySelectorAll('a:not(.btn)')];
+  const pill = document.createElement('span'); pill.className = 'nav-pill'; links.prepend(pill);
+  const pillA = createAnimatable(pill, { x:550, width:550, opacity:300, ease:'out(4)' });
+  document.documentElement.classList.add('nav-slide');
+  const isDropdown = () => getComputedStyle(links).position === 'absolute';
+  let hovering = null, placed = false;
+  function moveTo(a){
+    if(isDropdown() || !a){ pillA.opacity(0, 300); return; }
+    const d = placed ? 550 : 0; placed = true;   // first time: jump into place, then fade in
+    pillA.x(a.offsetLeft, d); pillA.width(a.offsetWidth, d); pillA.opacity(1, 300);
+  }
+  const active = () => navLinks.find(a => a.classList.contains('active'));
+  navLinks.forEach(a => a.addEventListener('pointerenter', () => { hovering = a; moveTo(a); }));
+  links.addEventListener('pointerleave', () => { hovering = null; moveTo(active()); });
+  addEventListener('scroll', () => { if(!hovering) moveTo(active()); }, { passive:true });
+  addEventListener('resize', () => { placed = false; moveTo(hovering || active()); });
+
+  // mobile: menu slides down, links slide in one by one
+  document.getElementById('burger').addEventListener('click', () => {
+    if(!links.classList.contains('open')) return;
+    animate(links, { opacity:{from:0, to:1}, translateY:{from:-14, to:0}, scale:{from:.97, to:1}, duration:500, ease:'outExpo' });
+    animate([...links.children].filter(c => c !== pill), { opacity:{from:0, to:1}, translateX:{from:-24, to:0}, duration:600, delay:stagger(55, {start:60}), ease:'outExpo' });
   });
 }
 </script>
