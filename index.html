@@ -364,6 +364,7 @@ footer{margin-top:100px;padding:0 16px 24px}
   .m-body{padding:24px}
   .icon-btn{width:42px;height:42px}
 }
+@media (max-width:440px){#searchBtn{display:none}}
 @media (max-width:400px){.cats{grid-template-columns:1fr 1fr}.cat{padding:22px 10px}.cat h3{font-size:1.35rem}}
 
 .anime .reveal{transition:none}
@@ -373,6 +374,22 @@ footer{margin-top:100px;padding:0 16px 24px}
 .nav-slide .links a:hover,.nav-slide .links a.active{background:transparent}
 .arr{display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* ===== Nav identity: Bloomin' Ember = soft, boutique, refined ===== */
+.ribbon{pointer-events:auto;max-width:max-content;margin:0 auto 10px;padding:7px 20px;border-radius:999px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#ead9c3;
+  background:linear-gradient(90deg,rgba(176,127,79,.22),rgba(224,130,63,.16),rgba(176,127,79,.22));border:1px solid rgba(217,171,123,.28);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);overflow:hidden;max-height:40px;transition:opacity .35s,transform .35s,max-height .35s,margin .35s,padding .35s;white-space:nowrap}
+.ribbon b{color:var(--bronze-l);font-weight:500}
+.ribbon .sep{color:var(--bronze);margin:0 10px}
+header.scrolled .ribbon{opacity:0;transform:translateY(-12px);max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0}
+.nav::before{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px solid rgba(217,171,123,.2);pointer-events:none}
+.brand{gap:12px}
+.brand-text{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+.brand-text span{font-family:"Cormorant Garamond";font-weight:700;font-size:1.45rem;line-height:1}
+.brand-text small{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze-l);margin-top:4px}
+.brand img{box-shadow:0 0 0 3px rgba(16,15,12,.6),0 0 0 4px rgba(217,171,123,.45),0 0 18px rgba(224,130,63,.25)}
+.links a{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.hero{padding-top:170px}
+@media (max-width:720px){.ribbon{font-size:.6rem;letter-spacing:.14em;padding:6px 14px}.ribbon .opt-hide{display:none}.hero{padding-top:150px}.brand-text span{font-size:1.2rem}.brand-text small{font-size:.5rem;letter-spacing:.2em}.brand img{width:38px;height:38px}.brand{gap:9px}.nav-right{gap:6px}}
 </style>
 </head>
 <body>
@@ -385,8 +402,9 @@ footer{margin-top:100px;padding:0 16px 24px}
 </div>
 
 <header id="hdr">
+  <div class="ribbon" id="ribbon">✦ <b>Free local pickup</b> in Grantsville<span class="opt-hide"><span class="sep">·</span>Free shipping over <b data-free></b></span> ✦</div>
   <div class="nav glass">
-    <a href="#top" class="brand"><img src="assets/logo.webp" alt="Bloomin' Ember logo"><span>Bloomin’ Ember</span></a>
+    <a href="#top" class="brand"><img src="assets/logo.webp" alt="Bloomin' Ember logo"><span class="brand-text"><span>Bloomin’ Ember</span><small>Grantsville · Utah</small></span></a>
     <nav class="links" id="links">
       <a href="#shop">Shop</a>
       <a href="#gifts">Gift Sets</a>
@@ -727,6 +745,7 @@ const fmt = n => '$' + (+n).toFixed(2).replace(/\.00$/,'');
 const byId = id => PRODUCTS.find(p => p.id === id);
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
 $$('[data-email]').forEach(e => e.textContent = CONFIG.email);
+$$('[data-free]').forEach(e => e.textContent = '$' + CONFIG.freeShippingAt);
 $$('[data-mail]').forEach(e => e.href = 'mailto:' + CONFIG.email);
 $$('[data-ighandle]').forEach(e => e.textContent = '@' + CONFIG.instagram);
 $$('[data-ig]').forEach(e => e.href = 'https://instagram.com/' + CONFIG.instagram);
