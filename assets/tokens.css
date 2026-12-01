@@ -1,0 +1,61 @@
+/* =====================================================================
+   BLOOMIN' EMBER — DESIGN TOKENS
+   Change the brand here; every component below reads from these.
+   (Per-product bottle colors live in the PRODUCTS data, not here.)
+   ===================================================================== */
+:root{
+  /* ---- Brand palette (6) ---- */
+  --be-charcoal:#131310;  /* Charcoal — logo background, page */
+  --be-walnut:  #1F1D18;  /* Walnut — panels and surfaces */
+  --be-bronze:  #B07F4F;  /* Carved Bronze — primary brand / actions */
+  --be-honey:   #D9AB7B;  /* Honey — highlights, links, prices */
+  --be-ember:   #E0823F;  /* Ember — warm accent, glow */
+  --be-cream:   #F3EADC;  /* Cream — primary text */
+
+  /* ---- Utility (not brand) ---- */
+  --ok:#9AA883;            /* sage: "added", savings */
+
+  /* ---- Semantic roles (built from the palette) ---- */
+  --bg:var(--be-charcoal);
+  --text:var(--be-cream);
+  --text-muted:color-mix(in srgb, var(--be-cream) 68%, var(--be-walnut));
+  --text-subtle:color-mix(in srgb, var(--be-cream) 45%, var(--be-walnut));
+  --accent:var(--be-bronze);
+  --accent-hover:color-mix(in srgb, var(--be-bronze) 75%, var(--be-honey));
+  --highlight:var(--be-honey);
+  --on-accent:var(--be-charcoal);
+  --surface:color-mix(in srgb, var(--be-walnut) 58%, transparent);
+  --surface-strong:color-mix(in srgb, var(--be-walnut) 90%, transparent);
+  --surface-sunken:color-mix(in srgb, var(--be-charcoal) 50%, transparent);
+  --line:color-mix(in srgb, var(--be-cream) 14%, transparent);
+  --line-strong:color-mix(in srgb, var(--be-cream) 22%, transparent);
+  --accent-wash:color-mix(in srgb, var(--be-honey) 12%, transparent);
+  --accent-line:color-mix(in srgb, var(--be-honey) 38%, transparent);
+
+  /* ---- Typography: heading / body pairing ---- */
+  --font-heading:"Cormorant Garamond", Georgia, serif;
+  --font-body:Jost, system-ui, sans-serif;
+  --fs-2xs:.68rem; --fs-xs:.76rem; --fs-sm:.9rem; --fs-base:1rem; --fs-lg:1.12rem;
+  --fs-xl:1.6rem; --fs-2xl:2.2rem;
+  --fs-3xl:clamp(2.3rem, 5vw, 3.6rem);
+  --fs-display:clamp(3.2rem, 7.4vw, 6rem);
+  --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+  --lh-tight:1.08; --lh-body:1.65;
+  --tracking-caps:.2em;
+
+  /* ---- Spacing scale ---- */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:100px;
+
+  /* ---- Shape ---- */
+  --radius:0;          /* all buttons & panels (square look) */
+  --radius-round:50%;  /* decorative glows / embers only */
+  --border:1px;
+
+  /* ---- Effects ---- */
+  --blur:blur(22px) saturate(150%);
+  --shadow:0 24px 60px color-mix(in srgb, var(--be-charcoal) 60%, transparent);
+  --glow:0 12px 30px color-mix(in srgb, var(--be-bronze) 35%, transparent);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --container:1200px;
+}

@@ -6,72 +6,26 @@
 <title>Bloomin' Ember | Handcrafted Lotions, Room Sprays &amp; Fragrance · Grantsville, UT</title>
 <meta name="description" content="Small-batch lotions, room sprays, perfume and cologne handcrafted in Grantsville, Utah.">
 <meta name="theme-color" content="#131310">
+<link rel="canonical" href="https://bloominember.com/">
+<link rel="apple-touch-icon" href="/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomin' Ember">
+<meta property="og:title" content="Bloomin' Ember">
+<meta property="og:description" content="Small-batch lotions, room sprays, perfume and cologne handcrafted in Grantsville, Utah.">
+<meta property="og:url" content="https://bloominember.com/">
+<meta property="og:image" content="https://bloominember.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bloominember.com/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Bloomin' Ember","url":"https://bloominember.com/","logo":"https://bloominember.com/assets/logo.webp","image":"https://bloominember.com/assets/og-image.png","description":"Small-batch lotions, room sprays, perfume and cologne handcrafted in Grantsville, Utah.","address":{"@type":"PostalAddress","addressLocality":"Grantsville","addressRegion":"UT","postalCode":"84029","addressCountry":"US"}}</script>
 <link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* =====================================================================
-   BLOOMIN' EMBER — DESIGN TOKENS
-   Change the brand here; every component below reads from these.
-   (Per-product bottle colors live in the PRODUCTS data, not here.)
-   ===================================================================== */
-:root{
-  /* ---- Brand palette (6) ---- */
-  --be-charcoal:#131310;  /* Charcoal — logo background, page */
-  --be-walnut:  #1F1D18;  /* Walnut — panels and surfaces */
-  --be-bronze:  #B07F4F;  /* Carved Bronze — primary brand / actions */
-  --be-honey:   #D9AB7B;  /* Honey — highlights, links, prices */
-  --be-ember:   #E0823F;  /* Ember — warm accent, glow */
-  --be-cream:   #F3EADC;  /* Cream — primary text */
-
-  /* ---- Utility (not brand) ---- */
-  --ok:#9AA883;            /* sage: "added", savings */
-
-  /* ---- Semantic roles (built from the palette) ---- */
-  --bg:var(--be-charcoal);
-  --text:var(--be-cream);
-  --text-muted:color-mix(in srgb, var(--be-cream) 68%, var(--be-walnut));
-  --text-subtle:color-mix(in srgb, var(--be-cream) 45%, var(--be-walnut));
-  --accent:var(--be-bronze);
-  --accent-hover:color-mix(in srgb, var(--be-bronze) 75%, var(--be-honey));
-  --highlight:var(--be-honey);
-  --on-accent:var(--be-charcoal);
-  --surface:color-mix(in srgb, var(--be-walnut) 58%, transparent);
-  --surface-strong:color-mix(in srgb, var(--be-walnut) 90%, transparent);
-  --surface-sunken:color-mix(in srgb, var(--be-charcoal) 50%, transparent);
-  --line:color-mix(in srgb, var(--be-cream) 14%, transparent);
-  --line-strong:color-mix(in srgb, var(--be-cream) 22%, transparent);
-  --accent-wash:color-mix(in srgb, var(--be-honey) 12%, transparent);
-  --accent-line:color-mix(in srgb, var(--be-honey) 38%, transparent);
-
-  /* ---- Typography: heading / body pairing ---- */
-  --font-heading:"Cormorant Garamond", Georgia, serif;
-  --font-body:Jost, system-ui, sans-serif;
-  --fs-2xs:.68rem; --fs-xs:.76rem; --fs-sm:.9rem; --fs-base:1rem; --fs-lg:1.12rem;
-  --fs-xl:1.6rem; --fs-2xl:2.2rem;
-  --fs-3xl:clamp(2.3rem, 5vw, 3.6rem);
-  --fs-display:clamp(3.2rem, 7.4vw, 6rem);
-  --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
-  --lh-tight:1.08; --lh-body:1.65;
-  --tracking-caps:.2em;
-
-  /* ---- Spacing scale ---- */
-  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px; --space-5:24px;
-  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:100px;
-
-  /* ---- Shape ---- */
-  --radius:0;          /* all buttons & panels (square look) */
-  --radius-round:50%;  /* decorative glows / embers only */
-  --border:1px;
-
-  /* ---- Effects ---- */
-  --blur:blur(22px) saturate(150%);
-  --shadow:0 24px 60px color-mix(in srgb, var(--be-charcoal) 60%, transparent);
-  --glow:0 12px 30px color-mix(in srgb, var(--be-bronze) 35%, transparent);
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --container:1200px;
-}
+/* Design tokens live in assets/tokens.css */
 
 /* ---------- BASE ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -809,6 +763,14 @@ const CONFIG = {
   shippingFlat: 6,
   freeShippingAt: 50,
   featured: 'r1',                       // product id shown in the hero card
+
+  // Analytics: turn on whichever tool you use (any combination, or none).
+  analytics: {
+    vercel: false,          // true after enabling Web Analytics in the Vercel dashboard
+    plausibleDomain: '',    // e.g. 'bloominember.com' if you use Plausible
+    ga4: '',                // e.g. 'G-XXXXXXXXXX' for Google Analytics 4
+    debug: false,           // true = log every tracked event to the browser console
+  },
 };
 
 // SAMPLE products. Edit names, notes, prices and colors.
@@ -839,6 +801,28 @@ const FAMILIES = {
   Woodsy:{c:'#8a6248', d:'Cedar, leather, smoke. Bold and grounded.'},
 };
 
+/* ---------- analytics hooks ----------
+   track('event_name', {details}) sends the event to every tool switched on in
+   CONFIG.analytics, always pushes it to window.dataLayer (Google Tag Manager-ready)
+   and fires a 'site:track' browser event so any other tool can listen in. */
+(function setupAnalytics(){
+  const A = CONFIG.analytics || {};
+  const load = (src, attrs = {}) => { const s = document.createElement('script'); s.defer = true; s.src = src; Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v)); document.head.append(s); };
+  if(A.vercel){ window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); }; load('/_vercel/insights/script.js'); }
+  if(A.plausibleDomain){ window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); }; load('https://plausible.io/js/script.js', { 'data-domain': A.plausibleDomain }); }
+  if(A.ga4){ window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', A.ga4); load('https://www.googletagmanager.com/gtag/js?id=' + A.ga4); }
+})();
+function track(name, props = {}){
+  try{
+    (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
+    if(window.va) window.va('event', { name, data: props });
+    if(window.plausible) window.plausible(name, { props });
+    if(window.gtag) window.gtag('event', name, props);
+    document.dispatchEvent(new CustomEvent('site:track', { detail: { name, props } }));
+    if(CONFIG.analytics && CONFIG.analytics.debug) console.info('[track]', name, props);
+  }catch(e){}
+}
+
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const fmt = n => '$' + (+n).toFixed(2).replace(/\.00$/,'');
@@ -851,6 +835,11 @@ $$('[data-ighandle]').forEach(e => e.textContent = '@' + CONFIG.instagram);
 $$('[data-ig]').forEach(e => e.href = 'https://instagram.com/' + CONFIG.instagram);
 $$('[data-fb]').forEach(e => { if(CONFIG.facebook) e.href = CONFIG.facebook; else e.remove(); });
 $('#yr').textContent = new Date().getFullYear();
+document.addEventListener('click', e => {
+  if(e.target.closest('[data-mail]')) track('email_click');
+  if(e.target.closest('[data-ig]')) track('instagram_click');
+});
+let searchT; document.getElementById('q').addEventListener('input', e => { clearTimeout(searchT); const term = e.target.value.trim(); if(term.length > 2) searchT = setTimeout(() => track('search', { term }), 800); });
 
 /* ---------- background media + embers ---------- */
 function mountMedia(el, src){
@@ -930,7 +919,7 @@ function render(){
   if(s === 'az') list.sort((a,b) => a.name.localeCompare(b.name));
   $('#grid').innerHTML = list.length ? list.map(card).join('') : `<div class="no-results"><span class="serif">No scents found</span>Try a different search or category.</div>`;
 }
-function setFilter(f){ filter = f; $$('#chips button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); render(); }
+function setFilter(f){ if(f !== filter) track('filter_category', { category: f }); filter = f; $$('#chips button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); render(); }
 $('#chips').onclick = e => { if(e.target.dataset.f) setFilter(e.target.dataset.f); };
 $('#q').oninput = render; $('#sort').onchange = render;
 $$('[data-go]').forEach(el => el.addEventListener('click', () => { setFilter(el.dataset.go); $('#q').value=''; render(); $('#shop').scrollIntoView({behavior:'smooth'}); }));
@@ -950,6 +939,7 @@ $('#bundles').innerHTML = BUNDLES.map(b => {
 let mQty = 1;
 function openModal(id){
   const p = byId(id); if(!p) return; mQty = 1;
+  track('view_item', { id, name: p.name, price: p.price });
   const m = $('#modal');
   m.innerHTML = `<button class="icon-btn close" data-close aria-label="Close">✕</button>
     <div class="m-art" style="--c:${p.color}">${bottle(p.type, p.color)}</div>
@@ -969,7 +959,9 @@ const save = () => { try { localStorage.setItem('be-cart', JSON.stringify(cart))
 const lookup = id => byId(id) || (b => b && {...b, type:'Gift Set', color:byId(b.items[0]).color, _bundle:true})(BUNDLES.find(b => b.id === id));
 function add(id, n = 1){
   const p = lookup(id); if(!p) return;
-  cart[id] = (cart[id] || 0) + n; save(); drawCart(); toast(`${p.name} added to your bag`);
+  cart[id] = (cart[id] || 0) + n; save(); drawCart();
+  track('add_to_cart', { id, name: p.name, price: p.price, qty: n });
+  toast(`${p.name} added to your bag`);
   const c = $('#count'); c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 250);
 }
 function drawCart(){
@@ -998,6 +990,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); }
 $('#checkout').onclick = () => {
   const ids = Object.keys(cart).filter(lookup);
   if(!ids.length) return toast('Your bag is empty');
+  track('begin_checkout', { items: ids.reduce((n, id) => n + cart[id], 0), total: $('#total').textContent, method });
   if(CONFIG.checkoutUrl){ location.href = CONFIG.checkoutUrl; return; }
   const lines = ids.map(id => { const p = lookup(id); return `${cart[id]} x ${p.name} (${p.type}) - ${fmt(p.price * cart[id])}`; });
   const body = `Hi! I'd like to order:\n\n${lines.join('\n')}\n\nSubtotal: ${$('#sub').textContent}\nShipping: ${$('#shipAmt').textContent}\nTotal: ${$('#total').textContent}\n\n${method === 'pickup' ? 'Local pickup' : 'Please ship to:\n'}\nName:\nPhone:`;
@@ -1029,6 +1022,7 @@ $('#quizBox').addEventListener('click', e => {
   if(picks.length < 3) picks = [...picks, ...PRODUCTS.filter(p => !picks.includes(p) && p.family === fam)];
   picks = picks.slice(0,3);
   $('#qrTitle').textContent = `You’re ${fam === 'Warm' ? 'Warm & Sweet' : fam}`;
+  track('quiz_complete', { family: fam, shoppingFor: forWho });
   $('#qrSub').textContent = FAMILIES[fam].d + ' Here’s what we’d pick for you:';
   $('#qrGrid').innerHTML = picks.map(card).join('');
   showQ(3);
@@ -1047,11 +1041,13 @@ async function sendForm(data, fallbackSubject, fallbackBody){
 }
 $('#contactForm').addEventListener('submit', e => {
   e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+  track('contact_submit', { topic: d.topic });
   sendForm(d, d.topic + ' - ' + d.name, d.message + '\n\n' + d.name + '\n' + d.email);
   e.target.style.display = 'none'; $('#ok').style.display = 'block';
 });
 $('#newsForm').addEventListener('submit', e => {
   e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.type = 'newsletter';
+  track('newsletter_signup');
   sendForm(d); toast('You’re on the list! 🌸'); e.target.reset();
 });
 
